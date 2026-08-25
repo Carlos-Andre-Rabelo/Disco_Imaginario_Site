@@ -1,3 +1,4 @@
 /vendor/
-/imagens/
-carrinho/stripe_config.php
+/.env
+/public/uploads/*
+!/public/uploads/.gitkeep

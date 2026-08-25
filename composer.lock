@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5012fc73e2b24e8c7cdeee7675dbf246",
+    "content-hash": "6cc43a35be4e2dc2c8bd80640e8e094f",
     "packages": [
         {
             "name": "mongodb/mongodb",
@@ -199,9 +199,8 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.1",
-        "ext-mongodb": "*"
+        "php": "^8.1"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

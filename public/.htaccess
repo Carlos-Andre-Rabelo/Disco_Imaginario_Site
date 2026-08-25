@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Não reescreve arquivos e diretórios existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Encaminha todas as outras requisições para o index.php
+RewriteRule ^ index.php [QSA,L]

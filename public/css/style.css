@@ -1,0 +1,1278 @@
+/* Importação da fonte personalizada */
+@font-face {
+    font-family: 'Hero';
+    src: url('fonts/Hero-Regular.woff2') format('woff2'),
+         url('fonts/Hero-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Reset e Configurações Globais */
+:root {
+    --cor-fundo: #121212;
+    --cor-superficie: #1f1f1f;
+    --cor-primaria: #fcc986;
+    --cor-primaria-rgb: 187, 134, 252;
+    --cor-secundaria: #cf6679;
+    --cor-secundaria-rgb: 207, 102, 121;
+    --cor-texto-principal: #e1e1e1;
+    --cor-texto-secundario: #b3b3b3;
+    --cor-borda: #2c2c2c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Melhora a fluidez da rolagem */
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+    min-height: 100vh;
+    /* Melhora a renderização do texto */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+/* Estilo para desfocar o fundo quando o modal está aberto */
+body.modal-open > header,
+body.modal-open > main,
+body.modal-open > footer {
+    filter: blur(5px);
+    transition: filter 0.3s ease-in-out;
+}
+
+/* Trava o scroll do body quando o modal está aberto */
+body.modal-open {
+    overflow: hidden;
+}
+
+
+/* --- Cabeçalho e Pesquisa --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Padding responsivo: 1.5rem (cima/baixo) e 5% (lados) */
+    padding: 1.5rem 5%;
+    background-color: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-borda);
+    gap: 1rem; /* Espaço entre os elementos do cabeçalho */
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-grow: 1; /* Permite que a busca ocupe o espaço disponível */
+    flex-wrap: wrap; /* Permite quebra em telas menores */
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-family: 'Hero', sans-serif;
+    color: var(--cor-texto-principal);
+    /* margin-bottom: 0; removido, pois * { margin: 0; } já faz isso */
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0;
+    flex-grow: 1; /* Faz a barra de busca crescer */
+    min-width: 200px; /* Garante que a barra não encolha demais */
+}
+
+#search-bar {
+    width: 100%;
+    padding: 0.8rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#search-bar:focus {
+    border-color: var(--cor-texto-principal);
+    outline: none;
+}
+
+/* Ações do cabeçalho (Login/Logout/Adicionar) */
+.header-user-actions {
+    margin-top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap; /* Permite que os itens quebrem a linha */
+}
+
+.user-session {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 0.5rem 0.5rem 0.5rem 1.2rem;
+    border-radius: 50px;
+}
+
+.user-session span {
+    font-size: 0.95rem;
+    color: var(--cor-texto-secundario);
+}
+
+.btn-header {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.2s;
+    background-color: var(--cor-secundaria);
+    color: #fff;
+    font-weight: 500;
+    border: 2px solid transparent;
+    text-align: center; /* Garante centralização em tela cheia (mobile) */
+}
+/* Estilo para ícones dentro dos botões */
+.btn-header svg {
+    display: none; /* Escondido por padrão no desktop */
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+.btn-header.icon-only svg {
+    margin-right: 0;
+}
+
+.btn-header.btn-logout {
+    background-color: transparent;
+    border: 2px solid var(--cor-borda);
+    color: var(--cor-texto-secundario);
+}
+
+.btn-header[href="add_album.php"] {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+}
+
+.btn-header:hover {
+    background-color: rgba(var(--cor-secundaria-rgb), 0.8);
+    transform: translateY(-2px);
+}
+.btn-header.btn-logout:hover {
+    background-color: #555;
+    color: #fff;
+    border-color: #555;
+}
+.btn-header[href="add_album.php"]:hover {
+    background-color: rgba(var(--cor-primaria-rgb), 0.85);
+}
+
+/* --- Grid de Álbuns --- */
+main {
+    /* Padding responsivo: 2rem (cima/baixo) e 5% (lados) */
+    padding: 2rem 5%;
+}
+
+#album-grid {
+    display: grid;
+    /* Garante no mínimo 2 colunas mesmo em telas pequenas (ex: 320px de largura) */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 2rem;
+}
+
+.album-card {
+    background-color: var(--cor-superficie);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--cor-borda);
+}
+
+.album-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Sintaxe padrão (corrigida) para mostrar ações no hover */
+.album-card:hover .card-actions {
+    opacity: 1;
+}
+
+.album-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.album-info {
+    padding: 1rem;
+}
+
+.album-info h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.album-info p {
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+}
+
+.card-actions {
+    margin-top: 1rem;
+    text-align: right;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.edit-link {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background-color: #444;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    transition: background-color 0.3s;
+}
+.edit-link:hover {
+    background-color: #555;
+}
+
+/* --- Mensagens de Erro/Info --- */
+.error-message, .info-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    font-size: 1.2rem;
+    color: var(--cor-texto-secundario);
+    text-align: left;
+}
+
+/* --- Bloco de Depuração --- */
+.debug-info {
+    grid-column: 1 / -1;
+    background-color: #2a2a2a;
+    border: 1px solid var(--cor-borda);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    color: #ccc;
+    text-align: left;
+    overflow-x: auto; /* Garante que o <pre> não quebre o layout */
+}
+.debug-info h2 { color: var(--cor-secundaria); }
+.debug-info pre { background-color: #121212; padding: 1rem; border-radius: 4px; white-space: pre-wrap; word-wrap: break-word; font-size: 0.85rem; }
+
+/* --- Modal (Popup) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.modal-content {
+    background-color: var(--cor-superficie);
+    padding: 2rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow: hidden;
+    position: relative;
+    z-index: 10000;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background-image: var(--modal-bg-image);
+    background-size: cover;
+    background-position: center;
+    filter: blur(60px);
+    opacity: 0.35;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Modais de formulário de adição */
+.add-modal .modal-content {
+    max-width: 500px;
+}
+.add-modal .modal-content::before { display: none; }
+
+.add-modal .modal-body {
+    display: block;
+}
+.add-modal .modal-content h1 { margin-bottom: 1.5rem; font-size: 1.5rem; }
+.add-modal .modal-content .message { margin-top: 1rem; }
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--cor-texto-principal);
+}
+
+.modal-body {
+    display: flex;
+    gap: 2rem;
+}
+
+/* Novo container para permitir o scroll interno do conteúdo do modal */
+.modal-body-scrollable {
+    position: relative;
+    z-index: 2;
+    overflow-y: auto;
+    max-height: calc(90vh - 4rem); /* (90vh do modal) - (padding do modal-content) */
+}
+
+.modal-body img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0; /* Impede que a imagem encolha */
+}
+
+/* Estilo para os links de busca (artista/gênero) dentro do modal */
+.modal-details .modal-search-link {
+    color: var(--cor-texto-secundario); /* Cor padrão do link */
+    text-decoration: none; /* Remove o sublinhado padrão */
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.modal-details .modal-search-link:hover {
+    color: var(--cor-texto-principal);
+}
+
+.modal-details h2 { color: var(--cor-texto-principal); margin-bottom: 0.5rem; }
+.modal-details p { color: var(--cor-texto-secundario); margin-bottom: 1.5rem; font-size: 1.2rem; }
+.modal-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.modal-meta > span {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+.modal-details h3 { margin-bottom: 1rem; border-bottom: 1px solid var(--cor-borda); padding-bottom: 0.5rem; }
+#modal-formatos { list-style-type: none; padding-left: 0; }
+
+/* Regra de grid para desktop, será sobreposta em mobile */
+#modal-formatos li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.8rem;
+    border-radius: 6px;
+}
+
+.formato-tipo { font-weight: 600; }
+.formato-estoque { color: var(--cor-texto-secundario); font-size: 0.9rem; text-align: right; }
+.formato-preco { font-weight: 600; color: var(--cor-texto-principal); }
+
+.formato-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex-grow: 1;
+}
+
+.formato-acao-cliente {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Aumenta o espaço entre o controle e o botão */
+    margin-left: 1rem;
+}
+
+.quantidade-input {
+    padding: 0.6rem;
+    font-size: 1rem;
+    text-align: center;
+    border-radius: 6px;
+    /* Alterado para fundo semitransparente e sem borda */
+    border: none;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--cor-texto-principal);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quantidade-input:focus {
+    border-color: var(--cor-texto-principal);
+} 
+
+.btn-add-cart-icon {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-add-cart-icon:hover {
+    background-color: rgba(var(--cor-primaria-rgb), 0.85);
+    transform: scale(1.1);
+}
+
+/* Estilo para o botão de adicionar ao carrinho desabilitado */
+.btn-add-cart-icon:disabled {
+    background-color: #555; /* Cor cinza para indicar inatividade */
+    color: #888;
+    cursor: not-allowed; /* Cursor que indica que a ação não é permitida */
+    transform: none; /* Remove qualquer transformação de hover/active */
+    box-shadow: none;
+}
+
+.btn-add-cart-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--cor-fundo);
+}
+
+.btn-add-cart, .btn-add-cart-login {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-left: 1rem;
+}
+
+.btn-add-cart:hover,
+.btn-add-cart-login:hover {
+    background-color: rgba(var(--cor-primaria-rgb), 0.85);
+    transform: translateY(-2px);
+}
+
+/* --- Controles de Quantidade (+/-) --- */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.quantity-btn {
+    /* Alterado para fundo semitransparente e sem borda */
+    background-color: rgba(0, 0, 0, 0.2);
+    border: none;
+    color: var(--cor-texto-principal);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, transform 0.1s;
+    user-select: none; /* Impede a seleção de texto no botão */
+}
+
+.quantity-btn:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.quantity-btn:active {
+    transform: scale(0.95);
+}
+
+.quantity-control .quantidade-input {
+    width: 60px; /* Largura menor para o input */
+}
+/* --- Rodapé --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+    border-top: 1px solid var(--cor-borda);
+}
+
+/* --- Estilos Específicos para Formulários --- */
+.form-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2.5rem;
+    background-color: var(--cor-superficie);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.form-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.back-link {
+    grid-column: 1 / 2;
+    justify-self: start;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23e1e1e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'%3E%3C/line%3E%3Cpolyline points='12 19 5 12 12 5'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-indent: -9999px;
+    overflow: hidden;
+}
+
+.back-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.form-container h1 {
+    grid-column: 2 / 3;
+    font-size: 2rem;
+    margin-bottom: 0;
+    color: var(--cor-texto-principal);
+    text-align: center;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 1.8rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+    font-size: 0.95rem;
+}
+
+.form-group input:not([type="file"]),
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+    background-color: #2a2a2a;
+    color: var(--cor-texto-principal);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:not([type="file"]):focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--cor-texto-principal);
+    background-color: #333;
+    outline: none;
+}
+
+.form-group select[multiple] {
+    height: 180px;
+}
+
+/* Grupo de Checkboxes (Gêneros) */
+.checkbox-group-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    background-color: #2a2a2a;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+}
+
+.checkbox-item {
+    position: relative;
+    display: block;
+    background-color: #333;
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    user-select: none;
+}
+
+.checkbox-item:hover {
+    border-color: #666;
+    transform: translateY(-2px);
+}
+
+/* Esconde o checkbox padrão */
+.checkbox-item input[type="checkbox"] {
+    opacity: 0;
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.custom-checkbox {
+    height: 22px;
+    width: 22px;
+    background-color: #444;
+    border: 2px solid #5f5f5f;
+    border-radius: 4px;
+    margin: 0 auto 0.8rem auto;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Muda o estilo do checkbox customizado quando está marcado */
+.checkbox-item input[type="checkbox"]:checked + .custom-checkbox {
+    background-color: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
+}
+.checkbox-item input[type="checkbox"]:checked ~ .genre-name {
+    color: var(--cor-texto-principal);
+}
+.checkbox-item input[type="checkbox"]:checked + .custom-checkbox::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-size: contain;
+}
+/* Seletor bugado removido: .checkbox-item input[type="checkbox"]:checked ~ label */
+
+.form-group input[type="file"] {
+    padding: 0.8rem;
+    border: 1px dashed var(--cor-borda);
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    color: var(--cor-texto-principal);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.image-preview {
+    max-width: 150px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+    display: none;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    background-color: var(--cor-secundaria);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 1rem;
+    transition: background-color 0.3s ease;
+}
+.form-group input[type="file"]::file-selector-button:hover {
+    background-color: rgba(var(--cor-secundaria-rgb), 0.8);
+}
+.form-group input[type="file"]:hover {
+    transform: scale(1.01);
+}
+
+.current-image {
+    max-width: 150px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.form-group-inline {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+.form-group-inline select {
+    flex-grow: 1;
+}
+
+.btn-add-related {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-fundo);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    flex-shrink: 0;
+}
+.btn-add-related:hover {
+    background-color: rgba(var(--cor-secundaria-rgb), 0.8);
+    transform: translateY(-2px);
+}
+
+.form-group-inline .btn-add-related {
+    height: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Custom Select Dropdown */
+.custom-select-container {
+    position: relative;
+    flex-grow: 1;
+}
+
+.select-selected {
+    background-color: #2a2a2a;
+    color: var(--cor-texto-principal);
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    position: relative;
+}
+
+.select-selected.select-arrow-active {
+    border-color: var(--cor-texto-principal);
+    background-color: #333;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.select-selected::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid var(--cor-texto-secundario);
+    transition: transform 0.3s ease;
+}
+
+.select-selected.select-arrow-active::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.select-items {
+    position: absolute;
+    background-color: #333;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    max-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--cor-texto-principal);
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease;
+    opacity: 0;
+}
+
+.select-items div {
+    color: var(--cor-texto-principal);
+    padding: 0.8rem 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.select-items div:hover {
+    background-color: var(--cor-secundaria);
+}
+
+/* Botão de adicionar gênero */
+.checkbox-group-container .btn-add-related {
+    padding: 1rem;
+    height: 94px;
+    width: 100%; /* Ajustado para ocupar 100% da célula do grid */
+    max-width: 181px; /* Mantém o tamanho máximo original */
+}
+
+/* Seção de Formatos (Exemplares) */
+.formatos-section {
+    border: 1px solid var(--cor-borda);
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: #252525;
+    margin-top: 1rem;
+}
+.formatos-section h3 {
+    color: var(--cor-texto-principal);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--cor-borda);
+    padding-bottom: 0.8rem;
+}
+
+.formato-item {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 0.5fr;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    background-color: #2a2a2a;
+    border-radius: 6px;
+    border: 1px solid #3a3a3a;
+}
+
+.formatos-section .formato-item input,
+.formato-item .select-selected {
+    padding: 0.7rem;
+    border-radius: 6px;
+    background-color: #333;
+    border: 1px solid var(--cor-texto-principal);
+    color: var(--cor-texto-principal);
+}
+.formato-item .select-selected {
+    padding: 0.7rem 1.2rem;
+}
+
+.formato-item input:focus,
+.formato-item select:focus {
+    border-color: var(--cor-texto-principal);
+    outline: none;
+}
+
+.remove-formato-btn {
+    background-color: var(--cor-secundaria);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    height: 100%; /* Garante que o botão tenha a mesma altura dos inputs */
+}
+.remove-formato-btn:hover {
+    background-color: rgba(var(--cor-secundaria-rgb), 0.8);
+}
+
+#add-formato-btn {
+    background-color: var(--cor-secundaria);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+#add-formato-btn:hover {
+    background-color: rgba(var(--cor-secundaria-rgb), 0.8);
+    transform: translateY(-2px);
+}
+
+/* Botão de Submissão do Formulário */
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--cor-secundaria);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 2rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-submit:hover {
+    background-color: rgba(var(--cor-secundaria-rgb), 0.85);
+    transform: translateY(-2px);
+}
+
+/* Detalhes de Inputs */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Mensagens de feedback */
+.message { padding: 1rem; margin-bottom: 1.5rem; border-radius: 8px; color: #fff; }
+.message.success { background-color: #28a745; }
+.message.error { background-color: var(--cor-secundaria); }
+.message.info { background-color: #17a2b8; }
+
+/* Estilos adicionais para o formulário de adição */
+.form-container .message { margin-bottom: 1.5rem; }
+
+/* Contêiner para mensagens na página principal (index.php) */
+.message-container {
+    padding: 0 5% 1.5rem 5%; /* Alinha com o padding da 'main' */
+    margin-top: -1rem; /* Puxa um pouco para cima */
+}
+
+/* --- Barra de Navegação Mobile --- */
+.mobile-nav {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-superficie);
+    border-top: 1px solid var(--cor-borda);
+    z-index: 900;
+}
+
+
+/* --- Seção de Responsividade --- */
+
+/* Tablets e Celulares Maiores (até 992px) */
+@media (max-width: 992px) {
+    /* Cabeçalho empilhado */
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+        padding: 1.5rem 1rem; /* Padding menor em telas menores */
+    }
+
+    .header-main {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+    
+    header h1 {
+        text-align: center; /* Centraliza o título */
+    }
+
+    .search-container {
+        max-width: 100%; /* Ocupa toda a largura */
+    }
+
+    /* Botões do cabeçalho */
+    .header-user-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .btn-header {
+        width: 100%; /* Botões ocupam largura total */
+        padding: 1rem 1.5rem;
+    }
+
+    .user-session {
+        justify-content: center; /* Centraliza o nome de usuário */
+        padding: 0.8rem 1rem;
+    }
+
+    /* Padding principal */
+    main {
+        padding: 1.5rem 1rem;
+    }
+
+    #album-grid {
+        gap: 1rem; /* Espaçamento menor no grid */
+    }
+}
+
+
+/* Celulares (até 768px) */
+@media (max-width: 768px) {
+
+    /* Ajusta o padding do body para não sobrepor o conteúdo com a nav-bar */
+    body {
+        padding-bottom: 80px; /* Espaço para a nav-bar */
+    }
+
+    /* Modal */
+    .modal-content {
+        padding: 1.5rem;
+    }
+    .modal-body {
+        flex-direction: column;
+        align-items: center; /* Centraliza a imagem e os detalhes */
+    }
+    .modal-body img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        margin: 0 auto; /* Garante a centralização */
+        aspect-ratio: 1 / 1; /* Garante que a imagem seja quadrada */
+    }
+
+    /* Ajusta os modais de adição (gênero, artista, etc) */
+    .add-modal .modal-content {
+        max-width: 95%; /* Garante que o modal caiba na tela */
+        padding: 1.5rem; /* Adiciona padding interno */
+        max-height: 80vh; /* Garante que não fique muito alto */
+    }
+
+    /* Lista de formatos no modal (compra) */
+    #modal-formatos li {
+        display: flex; /* Muda de grid para flex */
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem; /* Adiciona padding interno para melhor espaçamento */
+        gap: 1rem;
+    }
+
+    .formato-info {
+        flex-direction: row; /* Preço e tipo lado a lado */
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .formato-acao-cliente {
+        margin-left: 0;
+        justify-content: space-between; /* Espaça o controle e o botão */
+    }
+    
+    /* Formulários */
+    .form-container {
+        margin: 1rem auto;
+        padding: 1.5rem;
+    }
+    .form-container h1 {
+        font-size: 1.5rem; /* Título menor */
+    }
+    .form-header {
+        grid-template-columns: 44px 1fr 44px; /* Garante espaço para o título */
+        margin-bottom: 2rem;
+    }
+
+    /* Grid de Gêneros */
+    .checkbox-group-container {
+        /* Colunas de 120px no mínimo, para caber mais */
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    
+    /* Empilha os itens de formato no formulário */
+    .formato-item {
+        display: block; /* Muda de grid para block */
+    }
+    .formato-item > * { /* Faz todos os filhos diretos (inputs, selects, botões) ocuparem 100% da largura */
+        width: 100%;
+        margin-bottom: 10px; /* Adiciona um espaçamento entre os itens empilhados */
+    }
+    .formato-item > *:last-child {
+        margin-bottom: 0;
+    }
+    .remove-formato-btn {
+        height: 44px;
+    }
+
+    .form-group-inline .btn-add-related {
+        height: 48px;
+    }
+}
+
+/* Telas Pequenas (até 600px) */
+@media (max-width: 600px) {
+    .form-group-inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .remove-formato-btn {
+        height: 44px; /* Altura fixa para o botão de remover */
+    }
+}
+
+/* Telas Muito Pequenas (até 450px) */
+@media (max-width: 450px) {
+    .form-container {
+        padding: 1.5rem 1rem; /* Padding menor para ganhar espaço */
+    }
+
+    .add-modal .modal-content {
+        padding: 1.5rem 1rem; /* Padding menor no modal de adição */
+    }
+}
+
+
+/* Tablets e Celulares (até 992px) - Unificação da Navegação Inferior */
+@media (max-width: 992px) {
+    /* Esconde as ações do usuário no cabeçalho para movê-las para a barra inferior */
+    header .header-user-actions {
+        display: none;
+    }
+
+    /* Exibe a barra de navegação inferior */
+    .mobile-nav {
+        display: flex;
+        justify-content: space-around;
+        padding: 0.5rem 0;
+    }
+
+    /* Estilo dos botões na nav-bar inferior */
+    .mobile-nav .btn-header {
+        flex-direction: column;
+        background: none;
+        border: none;
+        color: var(--cor-texto-secundario);
+        font-size: 0.75rem;
+        padding: 0.5rem;
+        width: auto;
+        border-radius: 8px;
+    }
+    .mobile-nav .btn-header:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: var(--cor-texto-principal);
+    }
+    .mobile-nav .btn-header svg {
+        display: block;
+        margin: 0 auto 4px auto;
+    }
+}
+
+/* --- Animação do Carrinho --- */
+
+/* Define a animação de "chacoalhar" */
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
+    40%, 60% { transform: translate3d(3px, 0, 0); }
+}
+
+/* Classe que aplica a animação */
+.cart-added {
+    animation: shake 0.7s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+    /* Adiciona um brilho sutil para dar mais destaque */
+    background-color: var(--cor-primaria) !important;
+    color: var(--cor-fundo) !important;
+    border-color: var(--cor-primaria) !important;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* --- Notificações Toast --- */
+
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000; /* Acima do modal */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto-principal);
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    border-left: 5px solid;
+    min-width: 300px;
+    opacity: 0;
+    animation: slideInAndOut 4s ease-out forwards;
+}
+
+.toast.success {
+    border-color: var(--cor-primaria);
+}
+
+.toast.error {
+    border-color: var(--cor-secundaria);
+}
+
+@keyframes slideInAndOut {
+    0% {
+        transform: translateX(110%);
+        opacity: 0;
+    }
+    10%, 80% { /* Fica visível por um tempo */
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(110%);
+        opacity: 0;
+    }
+}

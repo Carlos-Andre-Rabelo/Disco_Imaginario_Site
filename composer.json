@@ -1,17 +1,18 @@
 {
-    "name": "ekhos/projeto",
-    "description": "Projeto EKHOS",
+    "name": "ekhos/loja-discos",
+    "description": "ēkhos - Gerenciador de Loja de Discos e CDs (MVC PHP)",
     "type": "project",
     "require": {
         "php": "^8.1",
-        "mongodb/mongodb": "^1.16",
-        "ext-mongodb": "*",
         "stripe/stripe-php": "^19.0"
     },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
     "config": {
-        "allow-plugins": {
-            "composer/package-versions-deprecated": true
-        },
-        "platform-check": false
+        "optimize-autoloader": true,
+        "sort-packages": true
     }
 }
